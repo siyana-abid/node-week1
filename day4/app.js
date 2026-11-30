@@ -9,6 +9,3 @@ const server = http.createServer((req, res) => {
     res.end(`Welcome to ${APP_NAME}`);
 });
 
-server.listen(PORT, () => {
-    console.log(`${APP_NAME} running on port ${PORT}`);
-});
