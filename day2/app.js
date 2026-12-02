@@ -1,19 +1,13 @@
-const fs = require("fs");
+const fs=require("fs")
 
-// Write a file
-fs.writeFile("sample.txt", "Hello Node.js", (err) => {
-    if (err) {
-        console.log(err);
-    } else {
-        console.log("File created successfully");
+fs.writeFile("sample.txt","hello siyuuu",(err)=>{
+  console.log("file created")
 
-        // Read the file
-        fs.readFile("sample.txt", "utf8", (err, data) => {
-            if (err) {
-                console.log(err);
-            } else {
-                console.log("File content:", data);
-            }
-        });
-    }
-});
+  fs.readFile("sample.txt","utf8",(err,data)=>{
+  console.log(data)
+
+  fs.appendFile("sample.txt"," assalamu alaikum",(err)=>{
+  console.log("updated")
+})
+})
+})
