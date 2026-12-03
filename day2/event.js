@@ -9,3 +9,14 @@ event.on("welcome", () => {
 
 // Trigger the event
 event.emit("welcome");
+
+
+// const EventEmitter = require("events");
+
+// const event = new EventEmitter();
+
+// event.on("greet", (name) => {
+//     console.log("Hello " + name);
+// });
+
+// event.emit("greet", "Siyana");
