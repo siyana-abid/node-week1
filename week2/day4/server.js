@@ -13,7 +13,7 @@ mongoose.connect("mongodb://127.0.0.1:27017/StudentsDB")
     .catch(err => console.log(err));
 
 
-// 1. CREATE STUDENT
+//  CREATE STUDENT
 app.post("/students", async (req, res) => {
 
     const student = await Student.create(req.body);
@@ -23,7 +23,7 @@ app.post("/students", async (req, res) => {
 });
 
 
-// 2. GET ALL STUDENTS
+//  GET ALL STUDENTS
 app.get("/students", async (req, res) => {
 
     const students = await Student.find();
@@ -33,7 +33,7 @@ app.get("/students", async (req, res) => {
 });
 
 
-// 3. GET SINGLE STUDENT
+//  GET SINGLE STUDENT
 app.get("/students/:id", async (req, res) => {
 
     const student = await Student.findById(req.params.id);
@@ -43,7 +43,7 @@ app.get("/students/:id", async (req, res) => {
 });
 
 
-// 4. UPDATE STUDENT
+//  UPDATE STUDENT
 app.put("/students/:id", async (req, res) => {
 
     const student = await Student.findByIdAndUpdate(
@@ -57,7 +57,7 @@ app.put("/students/:id", async (req, res) => {
 });
 
 
-// 5. DELETE STUDENT
+//  DELETE STUDENT
 app.delete("/students/:id", async (req, res) => {
 
     await Student.findByIdAndDelete(req.params.id);

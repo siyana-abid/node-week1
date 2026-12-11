@@ -19,7 +19,7 @@ app.use("/uploads", express.static("uploads"));
 
 
 
-// 1. REGISTER ADMIN
+// REGISTER ADMIN
 
 app.post("/register", async (req, res) => {
 
@@ -61,7 +61,7 @@ app.post("/register", async (req, res) => {
 });
 
 
-// 2. LOGIN
+//  LOGIN
 
 app.post("/login", async (req, res) => {
 
@@ -106,7 +106,7 @@ app.post("/login", async (req, res) => {
 });
 
 
-// 3. CREATE USER
+//  CREATE USER
 
 app.post("/users", auth, adminOnly, upload.single("photo"), async (req, res) => {
 
@@ -134,7 +134,7 @@ app.post("/users", auth, adminOnly, upload.single("photo"), async (req, res) => 
 });
 
 
-// 4. GET ALL USERS
+//  GET ALL USERS
 
 app.get("/users", auth, adminOnly, async (req, res) => {
 
@@ -151,7 +151,7 @@ app.get("/users", auth, adminOnly, async (req, res) => {
 });
 
 
-// 5. GET SINGLE USER
+//  GET SINGLE USER
 
 app.get("/users/:id", auth, adminOnly, async (req, res) => {
 
@@ -181,7 +181,7 @@ app.get("/users/:id", auth, adminOnly, async (req, res) => {
 });
 
 
-// 6. UPDATE USER
+// UPDATE USER
 
 app.put("/users/:id", auth, adminOnly, upload.single("photo"), async (req, res) => {
 
@@ -231,7 +231,7 @@ app.put("/users/:id", auth, adminOnly, upload.single("photo"), async (req, res) 
 });
 
 
-// 7. DELETE USER
+//  DELETE USER
 
 app.delete("/users/:id", auth, adminOnly, async (req, res) => {
 

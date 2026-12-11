@@ -29,7 +29,7 @@ const userSchema = new mongoose.Schema({
 const User = mongoose.model("User", userSchema);
 
 
-// 1. REGISTER
+//  REGISTER
 app.post("/register", async (req, res) => {
     try {
         const { name, email, password } = req.body;
@@ -54,11 +54,8 @@ app.post("/register", async (req, res) => {
                 message: "User already exists"
             });
         }
-
-        // Hash password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Save user
         const newUser = await User.create({
             name,
             email,
@@ -80,12 +77,11 @@ app.post("/register", async (req, res) => {
 });
 
 
-// 2. LOGIN
+// LOGIN
 app.post("/login", async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        // Find user
         const user = await User.findOne({ email });
 
         if (!user) {
@@ -94,7 +90,6 @@ app.post("/login", async (req, res) => {
             });
         }
 
-        // Compare password
         const isMatch = await bcrypt.compare(
             password,
             user.password
@@ -124,7 +119,7 @@ app.post("/login", async (req, res) => {
 });
 
 
-// 3. AUTHENTICATION MIDDLEWARE
+//  AUTHENTICATION MIDDLEWARE
 const authenticateToken = (req, res, next) => {
     const authHeader = req.headers.authorization;
 
@@ -154,7 +149,7 @@ const authenticateToken = (req, res, next) => {
 };
 
 
-// 4. PROTECTED ROUTE
+//  PROTECTED ROUTE
 app.get("/profile", authenticateToken, async (req, res) => {
     try {
         const user = await User.findById(req.user.id)
