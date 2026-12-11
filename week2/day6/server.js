@@ -16,8 +16,7 @@ const app = express();
 app.use(express.json());
 app.use("/uploads", express.static("uploads"));
 
-// MongoDB connection
-connectDB();
+
 
 
 // 1. REGISTER ADMIN
